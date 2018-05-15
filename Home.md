@@ -28,3 +28,5 @@ public class Selectable<TEntity> : wj.DataBinding.Container<TEntity>
 `
 
 The above would be the ideal example of a Selectable class, one that allows containment of an arbitrary class (as long as that class implements *INotifyPropertyChanged*) and gives it a *Selected* property that converts to a checkbox in, say, a DataGridView control.
+
+To view samples in Windows Forms and Windows Presentation Foundation (WPF), you may visit [the samples repository](https://github.com/webJose/wj.DataBinding-Samples).
