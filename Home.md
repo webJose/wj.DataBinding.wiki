@@ -1,6 +1,6 @@
 # Welcome to the wj.DataBinding wiki!
 
-This is a very simple, yet powerful little set of classes for .Net development that allows the developer to extend any class with additional properties for the purposes of Data Binding in Windows Forms and WPF.
+This is a very simple, yet powerful little class for .Net development that allows the developer to extend any class with additional properties for the purposes of **Data Binding** in Windows Forms and WPF.
 
 The trick is super simple:  The *Container* class, which is the main class of this project, provides the necessary logic to fake other object's properties as if they were its own.  The object does not provide extra properties itself other than the *DataObject* property, but this property is hidden by means of the *BrowsableAttribute* attribute, so it does not show up when an object of this class is bound to, for instance, a *DataGridView* control.
 
