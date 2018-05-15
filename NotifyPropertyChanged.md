@@ -2,7 +2,7 @@
 
 This class is an utility class.  It provides implementation of the *System.ComponentModel.INotifyPropertyChanged* interface, which is fundamental when working with Data Binding under Windows Forms and WPF.
 
-## Usage
+## How to Use
 
 Simply inherit from this class to gain the PropertyChanged event and the ability to raise such event.  The writing of the properties, however, must now be backed up by a private field, but saving data and notifying of the change is very simple.
 
