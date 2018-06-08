@@ -6,7 +6,7 @@ Esta clase provee una implementación general de la interfaz *System.ComponentMo
 
 Simplemente debe heredarse de esta clase para ganar el evento *PropertyChanged* y la habilidad de desencadenar dicho evento.  La escritura de propiedades, sin embargo, debe ahora estar soportada por un campo privado, pero guardar datos y notificar del cambio es muy simple.
 
-`
+```c#
 public class Entity : wj.DataBinding.NotifyPropertyChanged
 {
     //Campo privado de soporte para la propiedad Id.
@@ -19,11 +19,11 @@ public class Entity : wj.DataBinding.NotifyPropertyChanged
         set { SaveAndNotify(ref m_id, value); } //Esto es todo lo que se necesita para guardar y notificar.
     }
 }
-`
+```
 
 Y eso sería todo en su forma más básica.  La función *SaveAndNotify()* retorna un valor Booleano que indica si hubo cambio en el valor de la propiedad (y por lo tanto si el evento *PropertyChanged* fue desencadenado):  If el valor de retorno es *true* entonces el valor de la propiedad cambió.  Esto es útil cuando la clase tiene propiedades calculadas.  Por ejemplo:
 
-`
+```c#
 public class GeneralStatistics : wj.DataBinding.NotifyPropertyChanged
 {
     private long m_onlineUsers;
@@ -64,6 +64,6 @@ public class GeneralStatistics : wj.DataBinding.NotifyPropertyChanged
         get { return (double)OnlineUsers / (double)TotalUsers; }
     }
 }
-`
+```
 
 En el ejemplo anterior, existen dos propiedades "normales" y una propiedad calculada cuyo valor depende del valor de las otras dos.  Cuando el valor de cualquiera de estas propiedades cambia, se entiende que el valor de la propiedad calculada también debe cambiar, y por lo tanto también desencadenamos el evento *PropertyChanged* para la propiedad calculada.

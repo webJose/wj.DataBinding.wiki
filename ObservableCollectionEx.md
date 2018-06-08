@@ -9,7 +9,8 @@ This class can be used instead of a regular *ObservableCollection* with no chang
 Now, to take advantage of the new feature, a couple of extra lines need to be added:  Before making large changes to the collection items (or the contents of the collection), freeze the *CollectionChanged* event; now make the large changes; finally, unfreeze the *CollectionChanged* event.
 
 **IMPORTANT**:  In order to unfreeze the event, code must call the **UnfreezCollectionNotifications** method as many times as the **FreezeCollectionNotifications** method was called.  Otherwise the events will not unfreeze.  For example, if The freezing method is called within a loop, the unfreezing method must be called in a loop that loops the same number of times.
-`
+
+```c#
 //Let's imagine that there is a property named **SearchResults** of type *ObservableCollectionEx*
 //that holds search results of some data type.
 
@@ -27,7 +28,7 @@ foreach (SomeDataType r in results)
 //All done.  Now unfreeze the *CollectionChanged* event.  This will automatically raise the event
 //unless of course, the collection has been configured differently than its default behavior.
 SearchResults.UnfreezeCollecitonNotifications();
-`
+```
 
 The call to *UnfreezeCollectionNotifications()* triggers a single *CollecitonChanged* event of type *Reset*.  Any well-behaved data-bound control will take it as a signal to reset its internal state and therefore its visible state to reflect the new state of the collection.  In the case of the *DataGrid* control in WPF, it means the rows are all eliminated and then re-created.  It sounds like a lot of effort, but in fact it is considerably faster.  With a regular *ObservableCollection* collection, a *CollectionChanged* event would have fired for each inclusion and for the call to *Clear()*.
 
@@ -43,13 +44,15 @@ There are two ways to turn off automatic event raising:
 
 1. During construction:  Simply pass *false* to the constructor.
 
-`
+```c#
 ObservableCollectionEx<SomeDataType> collection = new ObservableCollectionEx<SomeDataType>(false);
-`
+```
+
 2. At any other time:  Simply set the property *AutoFireEventOnUnfreeze* to *false*.
-`
+
+```c#
 collection.AutoFireEventOnUnfreeze = false;
-`
+```
 
 Whenever automatic event firing is turned off, the *CollectionChangedWhileFrozen* property will retain a Boolean value that indicates if the *CollectionChanged* event was raised while the collection had the event frozen last.  The value will reset to *false* the next time event firing becomes frozen.
 

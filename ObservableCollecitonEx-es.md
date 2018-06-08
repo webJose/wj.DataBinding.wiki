@@ -9,7 +9,8 @@ Esta clase puede utilizarse en vez de la clase regular *ObservableCollection* si
 Ahora bien, para aprovechar la nueva funcionalidad, es necesario agregar un par de líneas extra:  Antes de hacer cambios grandes a los elementos de la colección (o a los contenidos de la colección), el evento *CollectionChanged* se congela; luego se hacen los cambios grandes; finalmente se descongela el evento *CollectionChanged*.
 
 **IMPORTANTE**:  Para descongelar el evento, el código debe llamar al método **FreezeCollectionNotifications** tantas veces como fue llamado el método **FreezeCollectionNotifications**.  De lo contrario el evento no se descongelará.  Por ejemplo, si el método de congelación se ejecuta dentro de un bucle, el método de descongelación debe llamarse dentro de un bucle que itere la misma cantidad de veces.
-`
+
+```c#
 //Imaginemos que existe una propiedad llamada **SearchResults** de tipo *ObservableCollectionEx*
 //que contiene los resultados de búsqueda de algún tipo.
 
@@ -27,7 +28,7 @@ foreach (SomeDataType r in results)
 //Todo listo.  Ahora descongelamos el evento *CollectionChanged*.  Esto automáticamente desencadena el evento,
 //a menos claro que la colección haya sido configurada de forma diferente a su comportamiento por defecto.
 SearchResults.UnfreezeCollecitonNotifications();
-`
+```
 
 La llamada a *UnfreezeCollectionNotifications()* desencadena un único evento *CollectionChanged* de tipo *Reset*.  Cualquier control capacitado para vinculación a datos que se comporte como se espera tomará esto como una señal de rehacer su estado interno y por lo tanto su estado visible para reflejar el nuevo estado de la colección.  En caso del control *DataGrid* de WPF, esto significa eliminar todas las filas y luego recrearlas.  Esto pareciera mucho esfuerzo pero en realidad es considerablemente más rápido.  Con una colección *ObservableCollection* regular, se hubiera desencadenado el evento *CollecitonChanged* una vez por cada inclusión y una vez más por la llamada a *Clear()*.
 
@@ -43,13 +44,15 @@ Existen dos formas de apagar el desencadenamiento automático:
 
 1. Durante la construcción:  Simplmente debe pasarse *false* al constructor.
 
-`
+```c#
 ObservableCollectionEx<SomeDataType> collection = new ObservableCollectionEx<SomeDataType>(false);
-`
+```
+
 2. En cualquier otro momento:  Simplemnete debe asignarse *false* a la propiedad *AutoFireEventOnUnfreeze*.
-`
+
+```c#
 collection.AutoFireEventOnUnfreeze = false;
-`
+```
 
 Siempre que el desencadenamiento automático esté apagado, la propiedad *CollectionChangedWhileFrozen* retendrá un valor Booleano que indica si el evento *CollectionChanged* fue desencadenado mientras la colección tuvo dicho evento congelado por última vez.  El valor cambiará a *false* la próxima vez que el desencadenamiento automático se congele.
 

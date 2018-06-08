@@ -9,7 +9,8 @@ El truco es muy simple:  La clase *Container* provee la lógica necesaria para f
 Su uso es muy simple:  Agregue una nueva clase a su proyecto que herede de la clase *Container*, agregue las propiedades deseadas y ¡voilá!, los objetos de esta nueva clase tendrán tanto las propiedades agregadas a la clase como las propiedades del objeto contenido.
 
 El uso más popular de esta clase es agregar una propiedad Booleana *Selected* (Selección) en escenarios de grilla de forma que una casilla de verificación aparezca para cada fila de la grilla.
-`
+
+```c#
 public class Selectable<TEntity> : wj.DataBinding.Container<TEntity>
     where TEntity:  System.ComponentModel.INotifyPropertyChanged
 {
@@ -24,7 +25,7 @@ public class Selectable<TEntity> : wj.DataBinding.Container<TEntity>
         : base(dataObject)
     { }
 }
-`
+```
 
 El ejemplo anterior sería el ejemplo ideal de una clase Seleccionable, una que permite contener un objeto arbitrario (siempre que implemente *INotifyPropertyChanged*) y provee una propiedad *Selected* que se traduce a una casilla de verificación en, por ejemplo, un control *DataGridView* (Windows Forms) o *DataGrid* (WPF).
 
