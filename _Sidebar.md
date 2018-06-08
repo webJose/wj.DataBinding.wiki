@@ -14,4 +14,6 @@
 
 [NotifyPropertyChanged](NotifyPropertyChanged-es)
 
-[ObservableCollectionEx](ObservableCollectionEx-es)
+[ObservableCollectionEx](ObservableCollecitonEx-es)
+
+.
