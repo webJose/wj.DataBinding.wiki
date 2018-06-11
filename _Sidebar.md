@@ -16,4 +16,4 @@
 
 [ObservableCollectionEx](ObservableCollecitonEx-es)
 
-v1.1.0
+v1.2.0
